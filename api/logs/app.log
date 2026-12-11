@@ -1,0 +1,9 @@
+{"ts":"2026-12-11T16:59:54.753Z","level":"info","event":"api_started","port":3000,"db":"memory"}
+{"ts":"2026-12-11T17:10:17.815Z","level":"info","event":"register","userId":"43c6f03b-2236-4f70-b359-778be0405cc9","username":"jav27","ip":"127.0.0.1"}
+{"ts":"2026-12-11T17:10:17.819Z","level":"info","event":"request","method":"POST","path":"/register","status":201,"ms":39,"ip":"127.0.0.1"}
+{"ts":"2026-12-11T17:12:16.579Z","level":"warn","event":"register_duplicate","username":"jav27","ip":"127.0.0.1"}
+{"ts":"2026-12-11T17:12:16.580Z","level":"info","event":"request","method":"POST","path":"/register","status":409,"ms":54,"ip":"127.0.0.1"}
+{"ts":"2026-12-11T17:18:59.815Z","level":"warn","event":"login_failed","username":"jav27","ip":"127.0.0.1","attemptHash":"d772c80765c01cd6"}
+{"ts":"2026-12-11T17:18:59.816Z","level":"info","event":"request","method":"POST","path":"/login","status":401,"ms":38,"ip":"127.0.0.1"}
+{"ts":"2026-12-11T17:19:01.740Z","level":"warn","event":"login_failed","username":"jav27","ip":"127.0.0.1","attemptHash":"d772c80765c01cd6"}
+{"ts":"2026-12-11T17:19:01.741Z","level":"info","event":"request","method":"POST","path":"/login","status":401,"ms":35,"ip":"127.0.0.1"}

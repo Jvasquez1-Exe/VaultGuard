@@ -1,0 +1,15 @@
+{
+  "name": "vaultguard-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VaultGuard back end (Express + MongoDB) for IT 340",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.10.0"
+  }
+}

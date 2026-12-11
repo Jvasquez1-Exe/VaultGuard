@@ -1,0 +1,12 @@
+{
+  "name": "vaultguard-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VaultGuard front-end server: serves the static pages and proxies /api to the back end VM",
+  "scripts": {
+    "start": "node frontend-server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
