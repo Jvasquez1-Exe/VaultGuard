@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title>VaultGuard</title>
+        <link rel = "stylesheet" href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+        <link rel = "stylesheet" href = "css/style.css">
+        <link rel = "stylesheet" href = "css/home.css">
+    </head>
+
+    <body>
+        <header class = "site-header">
+            <div class = "container">
+                <a class = "brand" href = "index.html">
+                    <svg width = "28" height = "28" viewBox = "0 0 24 24" fill = "none" stroke = "#22d3ee" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden ="true">
+                        <path d= "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d =  "M9.5 12l2 2 3.5-4"/>"
+                    </svg>
+                    VaultGuard 
+                </a>
+                <nav class = "nav-actions" aria-label = "Account">
+                    <a href = "login.html"> Log In </a>
+                    <a class = "btn" href = "register.html"> Register </a>
+                </nav>
+            </div>
+        </header>
+        <main class = "container"> 
+            <div class = "bento">
+                <section class = "card hero span-3">
+                    <h1>Passwords that watch over their own back.</h1>
+                    <p>Save your logins in an encrypted vault and get a warning the moment one shows up in a known data breach.</p>
+                    <div class = "row">
+                        <a class = "btn" href = "register.html">Create an account</a>
+                        <a class = "btn btn-ghost" href = "login.html">Log in</a>
+                    </div>
+                </section>
+                <section class = "card status-card" aria-label = "Status Label">
+                    <p class = "dim">Every Saved Password gets a status</p>    
+                    <span class = "badge badge-danger">Breached</span>
+                    <span class = "badge badge-warn">Weak</span>
+                    <span class = "badge badge-ok">Safe</span>
+                </section>
+                <section class = "card feature">
+                    <h3>Encrypted Vault</h3>
+                    <p>Entries are encrypted before they are saved</p>
+                </section>
+                <section class = "card feature">
+                    <h3>Data Breach Check</h3>
+                    <p>Check if a password has appeared in a known data breach</p>
+                </section>
+                <section class = "card feature">
+                    <h3>Password Generator</h3>
+                    <p>Generate strong and secure passwords</p>
+                </section>
+                <section class = "card feature">
+                    <h3>Two-Factor Authentication</h3>    
+                    <p>Add an extra layer of security through a one-time code from your authenticator app</p>
+                </section>
+                <section class = "card span-4">
+                    <h2 style = "font-size:18px">How the breach works</h2>
+                    <ol class = "steps">
+                        <li>Your password is hashed on the server.</li>
+                        <li>Only the first 5 characters of the hash are sent out</li>
+                        <li>The matching list is compared on our side</li>
+                    </ol>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

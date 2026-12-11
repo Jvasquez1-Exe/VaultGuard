@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault | VaultGuard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="dashboard.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg> VaultGuard</a>
+      <nav class="tabs" aria-label="Main">
+        <a href="#vault" data-tab="vault" aria-current="page">Vault</a>
+        <a href="#generator" data-tab="generator">Generator</a>
+        <a href="#activity" data-tab="activity">Activity</a>
+        <a href="#security" data-tab="security">Security</a>
+      </nav>
+      <div class="tools" id="tools">
+        <input type="search" id="search" aria-label="Search vault" placeholder="Search vault">
+        <button class="btn" type="button" id="add-btn">Add item</button>
+      </div>
+      <a href="login.html" id="logout">Log out</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <ul class="list" id="list" data-view="vault" aria-label="Saved logins"></ul>
+
+    <aside class="card detail" data-view="vault" aria-label="Login details">
+      <h2 id="detail-title">New login</h2>
+      <form id="item-form">
+        <div class="field">
+          <label for="f-site">Site</label>
+          <input id="f-site" type="text" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="f-user">Username</label>
+          <input id="f-user" type="text" maxlength="100" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-pass">Password</label>
+          <input id="f-pass" type="password" maxlength="256" autocomplete="new-password" required>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="toggle-pass">Show</button>
+          <button class="btn btn-ghost" type="button" id="gen-btn">Generate new</button>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit">Save</button>
+          <button class="btn btn-ghost" type="button" id="check-btn">Check breach</button>
+          <button class="btn btn-ghost" type="button" id="delete-btn">Delete</button>
+        </div>
+        <p id="item-msg" class="alert" role="status" hidden></p>
+      </form>
+    </aside>
+
+    <section class="card detail" data-view="generator" hidden>
+      <h2>Password generator</h2>
+      <div class="field">
+        <label for="g-len">Length</label>
+        <input id="g-len" type="number" min="8" max="64" value="20">
+      </div>
+      <label class="check"><input type="checkbox" id="g-lower" checked> Lowercase letters</label>
+      <label class="check"><input type="checkbox" id="g-upper" checked> Uppercase letters</label>
+      <label class="check"><input type="checkbox" id="g-digits" checked> Numbers</label>
+      <label class="check"><input type="checkbox" id="g-symbols" checked> Symbols</label>
+      <div class="field">
+        <label for="g-out">Result</label>
+        <input id="g-out" type="text" readonly>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="g-btn">Generate</button>
+        <button class="btn btn-ghost" type="button" id="g-copy">Copy</button>
+      </div>
+      <p id="g-msg" class="alert ok" role="status" hidden></p>
+    </section>
+
+    <section class="card detail" data-view="activity" hidden>
+      <h2>Recent activity</h2>
+      <ul class="log" id="activity-list"></ul>
+    </section>
+
+    <section class="card detail" data-view="security" hidden>
+      <h2>Two-step login</h2>
+      <p class="dim" id="mfa-status"></p>
+      <div class="row">
+        <button class="btn" type="button" id="mfa-start" hidden>Turn on</button>
+      </div>
+      <div id="mfa-setup" hidden>
+        <p class="dim">In your authenticator app, add an account using this setup key, then enter the 6-digit code it shows.</p>
+        <div class="field">
+          <label for="mfa-secret">Setup key</label>
+          <input id="mfa-secret" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="mfa-code">Code from the app</label>
+          <input id="mfa-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        </div>
+        <button class="btn" type="button" id="mfa-confirm">Confirm</button>
+      </div>
+      <p id="mfa-msg" class="alert" role="status" hidden></p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

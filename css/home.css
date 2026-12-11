@@ -1,0 +1,97 @@
+.bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-bottom: 72px;
+}
+
+.span-3 {
+    grid-column: span 3;
+}
+
+.span-4 {
+    grid-column: span 4;
+}
+
+.hero {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.hero p {
+    max-width: 520px;
+    font-size: 17px;
+    color: var(--dim);
+}
+
+.hero .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.status-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.feature h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    color: var(--dim);
+    font-size: 15px;
+}
+
+.steps {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    counter-reset: s;
+}
+
+.steps li {
+    flex: 1 1 220px;
+    counter-increment: s;
+    font-weight: 600;
+}
+
+.steps li::before {
+    content: counter(s) ". ";
+    color: var(--cyan);
+}
+
+@media (max-width: 800px) {
+    .bento {
+        grid-template-columns: 1fr;
+    }
+    
+    .span-3,
+    .span-4 {
+        grid-column: auto;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}

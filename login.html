@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title> Log In | VaultGuard </title>
+        <link rel = "stylesheet" href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+        <link rel = "stylesheet" href = "css/style.css">
+        <link rel = "stylesheet" href = "css/auth.css">
+    </head>
+    <body>
+        <header class = "site-header">
+            <div class = "container">
+                <a class = "brand" href = "index.html">
+                    <svg width = "28" height = "28" viewBox = "0 0 24 24" fill = "none" stroke = "#22d3ee" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>
+                        <path d= "M9.5 12l2 2 3.5-4"/>
+                    </svg>
+                    VaultGuard
+                </a>
+            </div>
+        </header>
+        <main>
+            <form class="card auth" id="login-form" method="post" action="#">
+                <h1>Welcome back</h1>
+                <p class="lead">Log in to open your vault.</p>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <p id="error" class="hint" role="alert"></p>
+                <button class="btn btn-block" type="submit">Log in</button>
+                <p class="alt">No account? <a href="register.html">Register</a></p>
+            </form>
+
+            <form class="card auth" id="mfa-form" method="post" action="#" hidden>
+                <h1>Two-step login</h1>
+                <p class="lead">Enter the 6-digit code from your authenticator app.</p>
+                <div class="field">
+                    <label for="code">Code</label>
+                    <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+                </div>
+                <p id="mfa-error" class="hint" role="alert"></p>
+                <button class="btn btn-block" type="submit">Verify</button>
+            </form>
+        </main>
+        <script src = "js/api.js"></script>
+        <script src = "js/login.js"></script>
+    </body>
+</html>
